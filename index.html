@@ -1,383 +1,950 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedar Chashtve — Digital Marketing Portfolio</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111;
+            --border: #222;
+            --accent: #ff3c00;
+            --accent-glow: #ff5e2c;
+            --gold: #d4a853;
+            --text: #e8e8e8;
+            --text-muted: #999;
+            --font-display: 'Georgia', 'Times New Roman', serif;
+            --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+            --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --radius: 8px;
+            --max-width: 1200px;
+        }
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<title>Kedar | Digital Marketing Strategist</title>
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #333 #0a0a0a;
+        }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
 
-<link rel="stylesheet" href="css/style.css">
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
 
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s ease, padding 0.4s ease;
+        }
+        .nav.scrolled {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.7rem 2rem;
+        }
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .nav-logo .dot {
+            color: var(--accent);
+            display: inline-block;
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: color var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--accent);
+            color: #fff !important;
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.8rem !important;
+            letter-spacing: 1.5px;
+            font-weight: 700 !important;
+            transition: all var(--transition) !important;
+        }
+        .nav-cta:hover {
+            background: #e03400;
+            box-shadow: 0 0 30px rgba(255, 60, 0, 0.4);
+            transform: translateY(-1px);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 3rem;
+        }
+        .hero-content {
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid #333;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.15s both;
+        }
+        .hero-title .accent {
+            color: var(--accent);
+            position: relative;
+        }
+        .hero-title .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #999;
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.45s both;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-sans);
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 25px rgba(255, 60, 0, 0.3);
+        }
+        .btn-primary:hover {
+            background: #e03400;
+            box-shadow: 0 8px 40px rgba(255, 60, 0, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            border: 1.5px solid #444;
+            color: #ddd;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .glitch-wrapper {
+            display: inline-block;
+        }
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+        .glitch-text:hover::before {
+            opacity: 0.6;
+            color: #0ff;
+            animation: glitch-1 0.3s infinite;
+            clip-path: inset(20% 0 30% 0);
+        }
+        .glitch-text:hover::after {
+            opacity: 0.6;
+            color: #f0f;
+            animation: glitch-2 0.3s infinite;
+            clip-path: inset(65% 0 10% 0);
+        }
+        @keyframes glitch-1 {
+            0%,
+            100% {
+                transform: translate(0);
+            }
+            33% {
+                transform: translate(-3px, 1px);
+            }
+            66% {
+                transform: translate(3px, -1px);
+            }
+        }
+        @keyframes glitch-2 {
+            0%,
+            100% {
+                transform: translate(0);
+            }
+            33% {
+                transform: translate(3px, -1px);
+            }
+            66% {
+                transform: translate(-3px, 1px);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .marquee-section {
+            border-top: 1px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 1.5rem 0;
+            overflow: hidden;
+            background: #0d0d0d;
+            z-index: 1;
+            position: relative;
+        }
+        .marquee {
+            display: flex;
+            animation: marquee-scroll 30s linear infinite;
+            white-space: nowrap;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: #2a2a2a;
+            font-weight: 700;
+        }
+        .marquee span {
+            margin-right: 4rem;
+        }
+        .marquee .highlight {
+            color: var(--accent);
+            opacity: 0.7;
+        }
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            margin-bottom: 3rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-visual {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            font-size: 6rem;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 380px;
+            transition: all var(--transition);
+        }
+        .about-visual:hover {
+            border-color: #555;
+            box-shadow: 0 0 60px rgba(255, 60, 0, 0.08);
+        }
+        .about-text p {
+            color: #aaa;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .stats-row {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 1px solid #222;
+        }
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .timeline-item h3 {
+            font-family: var(--font-display);
+            margin-bottom: 0.2rem;
+            font-size: 1.4rem;
+        }
+        .timeline-item .role {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .timeline-item .date {
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .timeline-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .tools-grid, .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .chip {
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            border: 1px solid #2a2a2a;
+            background: #111;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #bbb;
+            transition: all var(--transition);
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: #1a1a1a;
+            box-shadow: 0 0 20px rgba(255, 60, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all var(--transition);
+        }
+        .project-card:hover {
+            border-color: #444;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #bbb;
+        }
+        .contact-item a {
+            color: #ddd;
+            text-decoration: none;
+            border-bottom: 1px dotted #444;
+        }
+        .contact-item a:hover {
+            color: #fff;
+            border-bottom-color: var(--accent);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid #1a1a1a;
+            color: #555;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            z-index: 1;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: #0f0f0f;
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                z-index: 999;
+                border-left: 1px solid #1a1a1a;
+                padding: 2rem;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-visual {
+                max-width: 250px;
+                margin: 0 auto;
+                font-size: 5rem;
+            }
+            .section {
+                padding: 4rem 1.2rem;
+            }
+            .timeline {
+                padding-left: 1.5rem;
+            }
+            .timeline-item::before {
+                left: -1.9rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
-
-<div class="noise"></div>
-
-<header>
-
-<div class="logo">
-KD
-</div>
-
-<nav>
-
-<a href="#">Home</a>
-<a href="#">About</a>
-<a href="#">Projects</a>
-<a href="#">Services</a>
-<a href="#">Contact</a>
-
-</nav>
-
-<a href="#" class="btn-outline">Let's Talk</a>
-
-</header>
-
-<section class="hero">
-
-<div class="hero-left">
-
-<p class="tag">
-
-DIGITAL MARKETING • SEO • META ADS
-
-</p>
-
-<h1>
-
-Building
-Brands That
-People
-Remember.
-
-</h1>
-
-<p class="hero-text">
-
-I help ambitious brands grow through strategic marketing,
-high-converting content, Meta Ads and creative storytelling.
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="#" class="btn-primary">
-View Portfolio
-</a>
-
-<a href="#" class="btn-secondary">
-Book Discovery Call
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-right">
-
-<div class="glass-card">
-
-<h3>Marketing Performance</h3>
-
-<div class="metric">
-
-<span>Projects</span>
-
-<strong>25+</strong>
-
-</div>
-
-<div class="metric">
-
-<span>Industries</span>
-
-<strong>10+</strong>
-
-</div>
-
-<div class="metric">
-
-<span>Ad Spend Managed</span>
-
-<strong>₹5L+</strong>
-
-</div>
-
-<div class="metric">
-
-<span>Growth Campaigns</span>
-
-<strong>100+</strong>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="clients">
-
-<h2>
-
-Trusted By
-
-</h2>
-
-<div class="logo-marquee">
-
-<span>Elite Interior</span>
-<span>Samyak Naturals</span>
-<span>PDRL</span>
-<span>8 Senses</span>
-<span>Your Brand Next →</span>
-
-</div>
-
-</section>
-
-<section class="about">
-
-<div class="section-title">
-
-ABOUT
-
-</div>
-
-<h2>
-
-I create marketing systems
-that generate attention,
-trust and revenue.
-
-</h2>
-
-<p>
-
-From content strategy to Meta Ads and SEO,
-I help businesses scale using creative thinking
-and performance marketing.
-
-</p>
-
-</section>
-
-<section class="services">
-
-<div class="section-title">
-
-SERVICES
-
-</div>
-
-<div class="service-grid">
-
-<div class="service-card">
-
-<h3>
-
-Social Media
-
-</h3>
-
-<p>
-
-Growth strategy
-Content Planning
-Instagram Management
-
-</p>
-
-</div>
-
-<div class="service-card">
-
-<h3>
-
-Performance Marketing
-
-</h3>
-
-<p>
-
-Meta Ads
-Lead Generation
-Campaign Optimization
-
-</p>
-
-</div>
-
-<div class="service-card">
-
-<h3>
-
-SEO
-
-</h3>
-
-<p>
-
-On Page
-Technical SEO
-Content Strategy
-
-</p>
-
-</div>
-
-<div class="service-card">
-
-<h3>
-
-Creative Strategy
-
-</h3>
-
-<p>
-
-UGC
-Reels
-Creative Direction
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="projects">
-
-<div class="section-title">
-
-FEATURED WORK
-
-</div>
-
-<div class="project">
-
-<div class="project-image">
-
-</div>
-
-<div class="project-content">
-
-<h2>
-
-Elite Interior Design
-
-</h2>
-
-<p>
-
-Complete digital marketing strategy including
-Meta Ads, content planning, reels,
-SEO and lead generation.
-
-</p>
-
-<a href="#">
-
-View Case Study →
-
-</a>
-
-</div>
-
-</div>
-
-<div class="project">
-
-<div class="project-image">
-
-</div>
-
-<div class="project-content">
-
-<h2>
-
-Samyak Naturals
-
-</h2>
-
-<p>
-
-Brand positioning,
-Instagram growth,
-performance marketing
-and creative campaigns.
-
-</p>
-
-<a href="#">
-
-View Case Study →
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="cta">
-
-<h2>
-
-Let's Build Something Incredible.
-
-</h2>
-
-<p>
-
-Looking for a marketing strategist
-who understands branding and performance?
-
-</p>
-
-<a href="#" class="btn-primary">
-
-Let's Work Together
-
-</a>
-
-</section>
-
-<footer>
-
-<div>
-
-© 2026 Kedar
-
-</div>
-
-<div>
-
-LinkedIn
-
-Instagram
-
-Email
-
-</div>
-
-</footer>
-
-<script src="js/main.js"></script>
-
+    <div class="noise-overlay"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">KEDAR<span class="dot">.</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <section class="hero section" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Digital Marketing Professional · 4+ Years</div>
+            <h1 class="hero-title">
+                <span class="glitch-wrapper">
+                    <span class="glitch-text accent" data-text="Kedar Chashtve">Kedar Chashtve</span>
+                </span><br>
+                Strategy Meets Execution
+            </h1>
+            <p class="hero-subtitle">
+                I build marketing systems that combine creativity, data, and real business outcomes.
+                From social media to paid campaigns, I turn ideas into measurable growth.
+            </p>
+            <div class="hero-buttons">
+                <a href="#experience" class="btn btn-primary">View Experience</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-section">
+        <div class="marquee">
+            <span>SOCIAL MEDIA STRATEGY</span><span class="highlight">◆</span>
+            <span>CONTENT MARKETING</span><span class="highlight">◆</span>
+            <span>META ADS</span><span class="highlight">◆</span>
+            <span>LINKEDIN ADS</span><span class="highlight">◆</span>
+            <span>SEO</span><span class="highlight">◆</span>
+            <span>CLIENT MANAGEMENT</span><span class="highlight">◆</span>
+            <span>TEAM LEADERSHIP</span><span class="highlight">◆</span>
+            <span>CORPORATE VIDEO</span><span class="highlight">◆</span>
+            <span>SOCIAL MEDIA STRATEGY</span><span class="highlight">◆</span>
+            <span>CONTENT MARKETING</span><span class="highlight">◆</span>
+            <span>META ADS</span><span class="highlight">◆</span>
+            <span>LINKEDIN ADS</span><span class="highlight">◆</span>
+            <span>SEO</span><span class="highlight">◆</span>
+            <span>CLIENT MANAGEMENT</span><span class="highlight">◆</span>
+            <span>TEAM LEADERSHIP</span><span class="highlight">◆</span>
+            <span>CORPORATE VIDEO</span>
+        </div>
+    </div>
+
+    <section class="section" id="about">
+        <p class="section-label">About Me</p>
+        <div class="about-grid">
+            <div class="about-visual">🚀</div>
+            <div class="about-text">
+                <h2 class="section-title" style="margin-bottom:1.5rem;">Digital Marketer & Strategist</h2>
+                <p>I'm Kedar Chashtve, a results-driven Digital Marketing Professional based in Nashik. Over the past 4+ years, I've led marketing efforts for agencies, tech companies, and my own freelance clients—managing everything from organic social growth to ₹2.5 Lakh ad campaigns.</p>
+                <p>My approach blends creative storytelling with analytical rigor. I've coordinated production of 100+ assets monthly, trained interns, and revived dead social accounts through strategic content. I thrive on turning chaotic client needs into smooth, scalable marketing operations.</p>
+                <div class="stats-row">
+                    <div><span class="stat-number">24+</span><span class="stat-label">Clients Served</span></div>
+                    <div><span class="stat-number">10+</span><span class="stat-label">Industries</span></div>
+                    <div><span class="stat-number">₹2.5L</span><span class="stat-label">Ad Budget Managed</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <p class="section-label">Career Journey</p>
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Deseno Media Agency</h3>
+                <span class="role">Digital Marketing Executive</span>
+                <span class="date">June 2025 – Present</span>
+                <p>Leading marketing for 8+ active clients across hospitality, healthcare, B2B, and more. Coordinating 60+ videos and 45+ creatives monthly. Introduced workflow automations and revived inactive accounts. Training interns and managing creative teams.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Freelance Consultant</h3>
+                <span class="role">Digital Marketing Consultant</span>
+                <span class="date">Nov 2024 – May 2025</span>
+                <p>Managed organic social media for a dental clinic and baby products brand. Enhanced design skills with Photoshop & Illustrator while delivering end-to-end content strategies.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>PDRL (Drone Tech)</h3>
+                <span class="role">Social Media Manager</span>
+                <span class="date">Jan 2024 – Oct 2024</span>
+                <p>Handled corporate branding, organic LinkedIn growth, and paid campaigns. Managed ₹2.5L budget for AeroGCS Competition, generating 250+ registrations and 102 verified participants.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Clara Digital</h3>
+                <span class="role">Digital Marketing Manager</span>
+                <span class="date">Apr 2023 – Dec 2023</span>
+                <p>Managed 12–15 client accounts simultaneously, producing 80+ videos and 50+ static creatives monthly. Coordinated shoots, editing, and interns under high-pressure agency environment.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Creative Fusion</h3>
+                <span class="role">Digital Marketing Manager</span>
+                <span class="date">Oct 2022 – Mar 2023</span>
+                <p>First managerial role; handled 5–7 clients in food, finance, and local sectors. Built visual brand grids and improved organic reach through community engagement.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Rwaltz Software</h3>
+                <span class="role">SEO Intern</span>
+                <span class="date">Apr 2022 – Sep 2022</span>
+                <p>Focused on off-page SEO, building 50+ backlinks daily. Improved keyword rankings from deeper pages to page one using SEMrush and Moz.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Magix Institute</h3>
+                <span class="role">Digital Marketing Intern</span>
+                <span class="date">Jan 2022 – Mar 2022</span>
+                <p>Started career managing social accounts and assisting in client projects for education, election, and women entrepreneurship campaigns.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <p class="section-label">Core Competencies</p>
+        <h2 class="section-title">Skills & Tools</h2>
+        <div style="margin-bottom:3rem;">
+            <h3 style="color:#ccc; margin-bottom:1.2rem; letter-spacing:2px;">🛠️ Marketing & Strategy</h3>
+            <div class="skills-grid">
+                <span class="chip">Social Media Strategy</span><span class="chip">Content Marketing</span><span class="chip">Campaign Planning</span><span class="chip">Copywriting</span><span class="chip">Organic Growth</span><span class="chip">Community Management</span><span class="chip">Meta Ads</span><span class="chip">LinkedIn Ads</span><span class="chip">Google Ads (Basic)</span><span class="chip">SEO</span><span class="chip">Reporting</span><span class="chip">Client Management</span>
+            </div>
+        </div>
+        <div style="margin-bottom:3rem;">
+            <h3 style="color:#ccc; margin-bottom:1.2rem; letter-spacing:2px;">🎨 Creative & Production</h3>
+            <div class="skills-grid">
+                <span class="chip">Video Shoot Direction</span><span class="chip">Podcast Planning</span><span class="chip">Corporate Video</span><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">Adobe Photoshop</span><span class="chip">Adobe Illustrator</span><span class="chip">Adobe Premiere Pro</span>
+            </div>
+        </div>
+        <div>
+            <h3 style="color:#ccc; margin-bottom:1.2rem; letter-spacing:2px;">⚙️ Technical & AI</h3>
+            <div class="tools-grid">
+                <span class="chip">Meta Business Suite</span><span class="chip">LinkedIn Campaign Manager</span><span class="chip">Google Analytics</span><span class="chip">SEMrush</span><span class="chip">Moz</span><span class="chip">WordPress</span><span class="chip">WooCommerce</span><span class="chip">ClickUp</span><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Google Gemini</span><span class="chip">AI Video Tools</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <p class="section-label">Key Achievements</p>
+        <h2 class="section-title">Highlighted Projects</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem;">
+            <div class="project-card">
+                <h3 style="font-family:var(--font-display); margin-bottom:0.8rem;">🚁 AeroGCS Competition</h3>
+                <p style="color:#aaa; font-size:0.9rem;">Managed ₹2.5L digital ad budget across Meta & LinkedIn, driving 250+ registrations and 102 verified participants for a national drone tech event.</p>
+            </div>
+            <div class="project-card">
+                <h3 style="font-family:var(--font-display); margin-bottom:0.8rem;">📈 Account Revival</h3>
+                <p style="color:#aaa; font-size:0.9rem;">Revived inactive Instagram & Facebook accounts for a hospitality client through trend-based content, resulting in significant engagement increase and client praise.</p>
+            </div>
+            <div class="project-card">
+                <h3 style="font-family:var(--font-display); margin-bottom:0.8rem;">🎙️ B2B Podcast Production</h3>
+                <p style="color:#aaa; font-size:0.9rem;">Scripted and coordinated a 2-day corporate shoot for a government subsidy consultancy, including podcast flow and branding video.</p>
+            </div>
+            <div class="project-card">
+                <h3 style="font-family:var(--font-display); margin-bottom:0.8rem;">👥 Team Scaling</h3>
+                <p style="color:#aaa; font-size:0.9rem;">Trained 4 marketing interns, streamlined agency workflows, and introduced automation tools that improved team efficiency at Deseno Media.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span style="font-size:1.5rem;">📧</span>
+                <a href="mailto:kedarchashtve7@gmail.com">kedarchashtve7@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size:1.5rem;">📞</span>
+                <a href="tel:+918483931100">+91 8483931100</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size:1.5rem;">🔗</span>
+                <a href="https://linkedin.com/in/kedar-chashtve-677612255/" target="_blank">LinkedIn Profile</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size:1.5rem;">📍</span>
+                <span>Nashik, Maharashtra</span>
+            </div>
+        </div>
+        <p style="color:#888; max-width:500px;">I'm currently open to freelance projects and full-time opportunities. Whether you need a campaign manager, content strategist, or marketing consultant—let's talk.</p>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 Kedar Chashtve. Built with rhythm & precision. 🎯</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: -1000, y: -1000 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedY = Math.random() * 0.4 + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.life = Math.random() * 300 + 200;
+                this.maxLife = this.life;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.life--;
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 180) {
+                    const force = (180 - dist) / 180;
+                    this.x += dx * force * 0.008;
+                    this.y += dy * force * 0.008;
+                }
+                if (this.y > canvas.height + 10 || this.life <= 0 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset();
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                    this.life = this.maxLife;
+                }
+            }
+            draw() {
+                const alpha = Math.min(this.opacity, this.life / this.maxLife);
+                ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            const count = Math.min(120, Math.floor((canvas.width * canvas.height) / 8000));
+            particles = [];
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 80) {
+                        const alpha = (80 - dist) / 80 * 0.06;
+                        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+                        ctx.lineWidth = 0.4;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        document.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        document.addEventListener('touchmove', (e) => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('.project-card, .timeline-item, .about-visual, .chip').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.7s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            observer.observe(el);
+        });
+
+        console.log('%c🥁 Kedar Chashtve %cPortfolio Ready', 'font-size:1.5em;font-weight:bold;color:#ff3c00;', 'color:#aaa;');
+    </script>
 </body>
 </html>
