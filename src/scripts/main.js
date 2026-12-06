@@ -8,9 +8,13 @@
   let px = -9999, py = -9999, pointerSeen = false;
 
   /* ---------- theme ---------- */
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const syncMeta = () => { if (metaTheme) metaTheme.content = root.dataset.theme === 'light' ? '#eceae3' : '#0c0c0e'; };
+  syncMeta();
   $('#theme').addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
+    syncMeta();
     try { localStorage.setItem('kc-theme', next); } catch (e) {}
   });
 
@@ -164,7 +168,7 @@
 
   /* ---------- horizontal scroll (desktop): vertical scroll drives sideways motion ---------- */
   const wrap = $('#work'), track = $('#hTrack'), giant = $('#giant');
-  const mobile = () => matchMedia('(max-width:900px)').matches;
+  const mobile = () => matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape) and (hover:none)').matches;
   let maxX = 0, gMax = 0;
   if (reduce) giant.classList.add('static');
   const measure = () => {
