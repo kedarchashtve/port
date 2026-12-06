@@ -79,21 +79,23 @@
   /* ---------- marquee driven by time + scroll velocity ---------- */
   const mt = $('#mTrack');
   mt.innerHTML = mt.innerHTML.repeat(6);
-  let mx = 0, lastY = scrollY, vel = 0;
+  let mx = 0, lastY = scrollY, vel = 0, frameN = 0;
 
   /* ---------- main frame loop ---------- */
   const t0 = performance.now();
   const frame = now => {
     const t = (now - t0) / 1000;
     // kinetic letters
-    if (!reduce) {
+    frameN++;
+    if (!reduce && (fine || frameN % 3 === 0)) { // phones: ~20fps is plenty and saves battery
       letters.forEach((l, i) => {
         let k;
         if (pointerSeen && fine) {
           const [x, y] = centers[i], d = Math.hypot(px - x, py - y);
           k = clamp(1 - d / 340, 0, 1); k = k * k * (3 - 2 * k);
         } else k = .5 + .5 * Math.sin(t * 1.6 + i * .6);
-        l.style.fontVariationSettings = `"wght" ${Math.round(300 + 600 * k)}, "wdth" ${Math.round(78 + 47 * k)}`;
+        const wmax = innerWidth < 700 ? 100 : 125;
+        l.style.fontVariationSettings = `"wght" ${Math.round(300 + 600 * k)}, "wdth" ${Math.round(75 + (wmax - 75) * k)}`;
       });
     }
     // marquee
@@ -174,14 +176,16 @@
   const hs = () => {
     const r = wrap.getBoundingClientRect();
     let gp;
-    if (mobile()) gp = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+    if (mobile()) gp = clamp((innerHeight * .8 - r.top) / (innerHeight * .8), 0, 1);
     else {
       const p = clamp(-r.top / (wrap.offsetHeight - innerHeight || 1), 0, 1);
       track.style.transform = `translate3d(${-p * maxX}px,0,0)`;
       gp = p;
     }
     // the title slides sideways automatically as you scroll
-    if (!reduce) giant.style.transform = `translate3d(${-gp * gMax * .68}px,0,0)`; // .68 = a bit slower than the cards
+    if (!reduce) giant.style.transform = mobile()
+      ? `translate3d(${(1 - gp) * 34}px,0,0)` // phones: fully readable, slides in gently
+      : `translate3d(${-gp * gMax * .68}px,0,0)`; // desktop: .68 = a bit slower than the cards
   };
   addEventListener('resize', () => { measure(); hs(); });
   addEventListener('scroll', hs, { passive: true });
@@ -240,6 +244,12 @@
 
   /* ---------- experience master/detail ---------- */
   const tabs = $$('.xp-list [role="tab"]');
+  const panels = $$('.xp-body .panel');
+  const body = $('.xp-body');
+  const place = i => { // phones: move the active panel directly under its tab; desktop: side column
+    if (mobile()) tabs[i].after(panels[i]);
+    else panels.forEach(p => body.appendChild(p));
+  };
   const select = i => {
     tabs.forEach((t, n) => {
       const on = n === i;
@@ -248,9 +258,10 @@
       t.style.setProperty('--w', t.dataset.w + '%');
       $('#' + t.getAttribute('aria-controls')).hidden = !on;
     });
+    place(i);
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i));
+    t.addEventListener('click', () => { select(i); if (mobile()) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); });
     t.addEventListener('pointerenter', () => { if (fine) select(i); });
     t.addEventListener('keydown', e => {
       const n = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : null;
@@ -259,4 +270,5 @@
     });
   });
   select(0);
+  addEventListener('resize', () => { const cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'); place(cur < 0 ? 0 : cur); });
 })();
